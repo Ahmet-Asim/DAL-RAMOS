@@ -1,5 +1,7 @@
 # DAL-RAMOS
 
+> 🚧 **Geliştirme aşamasında:** Bu proje henüz tamamlanmadı. / **Work in progress:** this project is not finished yet.
+
 A local airport operations and ramp-management prototype for LTBS Dalaman. It combines a C++20 stand optimizer, SQLite operational history, a Python HTTP adapter and a framework-free dashboard over the supplied parking chart.
 
 The package includes a working simulation and an implemented OpenSky live-data adapter. **Real OpenSky access was attempted on 13 September 2026 but timed out in the delivery environment. Receiving and plotting a real aircraft has not been verified.** The exact result is in [the real API report](docs/REAL_API_VERIFICATION.json); offline fixtures are identified separately in [the validation report](docs/VALIDATION_REPORT.md).
