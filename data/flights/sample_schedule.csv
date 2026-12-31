@@ -1,0 +1,5 @@
+flight_number,airline,registration,aircraft_type,arrival,departure
+TK1234,Turkish Airlines,TC-ABC,A320,14:20,16:05
+PC2222,Pegasus,TC-DEF,A320,15:30,17:00
+TK3333,Turkish Airlines,TC-GHI,A320,16:30,18:00
+PC4444,Pegasus,TC-JKL,A320,17:30,19:00

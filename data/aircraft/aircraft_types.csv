@@ -1,0 +1,16 @@
+type_code,name,length_m,wingspan_m
+A320,Airbus A320,37.57,35.80
+B737-800,Boeing 737-800,0,0
+B767-300,Boeing 767-300,0,0
+B757-300,Boeing 757-300,0,0
+B767-400,Boeing 767-400,0,0
+B747-400,Boeing 747-400,0,0
+A380-800,Airbus A380-800,0,0
+B747-800,Boeing 747-800,0,0
+A318,Airbus A318,0,0
+B737-900,Boeing 737-900,0,0
+A321,Airbus A321,0,0
+A321-200,Airbus A321-200,0,0
+B757-200,Boeing 757-200,0,0
+C650,Cessna 650,0,0
+PA44-180,Piper PA-44-180,0,0

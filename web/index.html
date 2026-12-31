@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DAL-RAMOS Operations</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23071218'/%3E%3Cpath d='M10 34h44v6H10zM29 10h6v44h-6z' fill='%2300b7ff'/%3E%3C/svg%3E">
+</head>
+<body data-mode="simulation">
+<header class="topbar">
+  <div class="brand"><h1>DAL-RAMOS</h1><p>Dalaman Airport · Operations Decision Support</p></div>
+  <div class="header-right">
+    <strong id="runway">RWY —</strong><strong id="simulationClock">—</strong>
+    <div class="mode-switch" aria-label="Data source">
+      <button id="simulationMode" class="mode-button active" onclick="setMode('simulation')" aria-pressed="true">SIMULATION</button>
+      <button id="liveMode" class="mode-button" onclick="setMode('live')" aria-pressed="false">LIVE</button>
+    </div>
+    <span id="liveStatus" class="live" role="status">CONNECTING</span>
+  </div>
+</header>
+<main>
+  <p id="modeExplanation" class="mode-explanation"></p>
+  <div id="connectionMessage" class="connection-message" role="status" hidden></div>
+  <section class="metrics simulation-only" aria-label="Simulation metrics">
+    <div class="metric"><strong id="flightCount">—</strong><span>SIMULATION FLIGHTS</span></div>
+    <div class="metric"><strong id="assignmentCount">—</strong><span>ASSIGNMENTS</span></div>
+    <div class="metric"><strong id="totalCost">—</strong><span>OPERATIONAL COST · UNITS</span></div>
+    <div class="metric"><strong id="eventCount">—</strong><span>OPERATIONAL EVENTS</span></div>
+    <div class="metric"><strong id="runId">—</strong><span>LATEST OPTIMIZATION RUN</span></div>
+  </section>
+  <section class="metrics live-metrics live-only" aria-label="Live source metrics" hidden>
+    <div class="metric"><strong id="liveAircraftCount">—</strong><span>AREA OBSERVATIONS</span></div>
+    <div class="metric"><strong id="liveMappedCount">—</strong><span>AIRCRAFT ON CHART</span></div>
+    <div class="metric"><strong id="liveApiState" class="metric-state">CONNECTING</strong><span>API STATE</span></div>
+    <div class="metric"><strong id="liveSource">OpenSky</strong><span>DATA SOURCE</span></div>
+    <div class="metric"><strong id="liveUpdated">—</strong><span>SOURCE TIMESTAMP</span></div>
+  </section>
+  <p id="liveMetadata" class="source-metadata live-only" hidden></p>
+  <section class="main-grid">
+    <article id="radarPanel" class="panel radar-panel">
+      <div class="panel-head"><h2>Airport Radar</h2><span id="radarRunway">RWY —</span></div>
+      <div class="map-toolbar">
+        <div id="routeControls" class="mode-switch" aria-label="Selected route direction">
+          <button id="arrivalRoute" class="mode-button active" onclick="setRouteDirection('arrival')" aria-pressed="true">ARRIVAL</button>
+          <button id="departureRoute" class="mode-button" onclick="setRouteDirection('departure')" aria-pressed="false">DEPARTURE</button>
+        </div>
+        <div class="map-actions" aria-label="Map view controls">
+          <button onclick="fitMap()" title="Show the whole chart">Fit</button>
+          <button onclick="zoomMap(0.75)" aria-label="Zoom out">−</button><span id="mapZoom">100%</span><button onclick="zoomMap(1.35)" aria-label="Zoom in">+</button>
+          <button onclick="compactMap()" title="Toggle compact chart">Size</button><button onclick="fullscreenMap()" title="Toggle fullscreen chart">Full</button>
+        </div>
+      </div>
+      <div class="map-stage">
+        <svg id="mapSvg" class="airport-map" viewBox="0 0 1404 1384" preserveAspectRatio="xMidYMid meet" aria-label="Dalaman parking chart with provisional stand positions and selected taxi route">
+          <defs><clipPath id="chartBounds"><rect width="1404" height="1384"/></clipPath></defs>
+          <g clip-path="url(#chartBounds)">
+            <image href="/assets/ltbs_prkg.png" width="1404" height="1384"/>
+            <g id="mapOverlay"></g>
+          </g>
+        </svg>
+      </div>
+      <div id="standLegend" class="legend"><span><i class="available"></i>Available</span><span><i class="assigned"></i>Assigned</span><span><i class="occupied"></i>Occupied</span><span><i class="closed"></i>Closed</span></div>
+      <div id="liveLegend" class="legend" hidden><span><i class="unknown"></i>Stand inventory · occupancy unknown</span><span><i class="live-marker"></i>Live position</span></div>
+      <div id="routeSummary" class="route-summary" aria-live="polite"></div>
+      <p id="liveMapStatus" class="source-metadata live-only" role="status" hidden></p>
+      <p id="mapDataNote" class="map-note"></p>
+    </article>
+    <article class="panel board-panel">
+      <div class="panel-head"><h2>Flight Board</h2><span id="boardStatus">CONNECTING</span></div>
+      <div class="table-wrap flight-table"><table><thead id="flightHead"></thead><tbody id="flightRows"></tbody></table></div>
+      <p id="snapshotUpdated" class="source-metadata simulation-only">Snapshot unavailable</p>
+    </article>
+    <article class="panel detail-panel">
+      <div class="panel-head"><h2>Flight Detail</h2><span id="detailHint">Select a flight</span></div>
+      <div id="flightDetail" class="empty">Select a flight from the board.</div>
+    </article>
+    <article class="panel wide inventory-panel">
+      <div class="panel-head"><h2>Stand Inventory</h2><span id="standCount">PARKING POSITIONS</span></div>
+      <div class="inventory-tools"><label for="standSearch">Find stand or assigned flight</label><input id="standSearch" type="search" placeholder="e.g. 55 or TK1234" autocomplete="off"><label for="standFilter">Status</label><select id="standFilter"><option value="">All states</option><option value="AVAILABLE">Available</option><option value="ASSIGNED">Assigned</option><option value="OCCUPIED">Occupied</option><option value="CLOSED">Closed</option></select></div>
+      <p id="standStateNote" class="source-metadata"></p>
+      <div class="inventory-grid"><div class="table-wrap stand-table"><table><thead><tr><th>Stand</th><th>Backend status</th><th>Assigned flights</th><th>Occupied by</th><th>Apron</th><th>Routing coverage</th></tr></thead><tbody id="standRows"></tbody></table></div><div id="standDetail" class="stand-detail">Select a parking position.</div></div>
+    </article>
+    <article class="panel wide operations-panel simulation-only">
+      <div class="panel-head"><h2>Operations</h2><span>SIMULATION CONTROLS</span></div>
+      <div class="operations-grid">
+        <div class="operation-box"><h3>Stand Management</h3><div class="operation-row"><label for="standInput">Stand</label><input id="standInput" value="55" placeholder="55"></div><div class="operation-actions"><button onclick="closeStand()">CLOSE</button><button onclick="openStand()">OPEN</button></div></div>
+        <div class="operation-box"><h3>Flight Delay</h3><div class="operation-row"><label for="operationFlight">Flight</label><select id="operationFlight"></select></div><div class="operation-row"><label for="delayMinutes">Minutes</label><input id="delayMinutes" type="number" value="30" min="1" step="1"></div><div class="operation-actions"><button onclick="delayFlight()">APPLY DELAY</button></div></div>
+        <div class="operation-box"><h3>Taxiway Control</h3><div class="operation-row"><label for="taxiFrom">From</label><input id="taxiFrom" value="F_B1"></div><div class="operation-row"><label for="taxiTo">To</label><input id="taxiTo" value="APRON_B1"></div><div class="operation-actions"><button onclick="setTaxiway(true)">BLOCK</button><button onclick="setTaxiway(false)">OPEN</button></div></div>
+        <div class="operation-box"><h3>Simulation Clock</h3><div class="operation-row"><label for="advanceMinutes">Minutes</label><input id="advanceMinutes" type="number" value="10" min="1" step="1"></div><div class="operation-actions"><button onclick="advanceSimulation()">ADVANCE</button></div><div class="operation-actions"><button class="subtle-button" onclick="resetDemo()">RESET DEMO</button></div></div>
+      </div>
+      <details id="operationResult"><summary>Operation response</summary><pre id="operationMessage" class="operation-message" role="status">Ready.</pre></details>
+    </article>
+    <article class="panel simulation-only"><div class="panel-head"><h2>Operational Events</h2><span>LATEST 20</span></div><div id="events" class="events-list"></div></article>
+    <article class="panel simulation-only"><div class="panel-head"><h2>Optimization History</h2><span>RECENT RUNS</span></div><div class="table-wrap history-table"><table><thead><tr><th>Run</th><th>Runway</th><th>Operational cost</th><th>Created</th></tr></thead><tbody id="runRows"></tbody></table></div></article>
+  </section>
+</main>
+<script src="/map.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

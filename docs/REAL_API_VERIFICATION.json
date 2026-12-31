@@ -1,0 +1,44 @@
+{
+  "checked_at_utc": "2026-09-13T17:46:00.280987+00:00",
+  "external_endpoint": "https://opensky-network.org/api/states/all",
+  "internal_endpoint": "/api/live-aircraft",
+  "internal_http_status": 200,
+  "normalized_contract_verified": true,
+  "real_external_request_attempted": true,
+  "external_access_verified": false,
+  "real_aircraft_observed": 0,
+  "auth_mode": "anonymous",
+  "attempts": [
+    {
+      "endpoint": "https://opensky-network.org/api/states/all?lamin=36.540338&lomin=28.568361&lamax=36.899662&lomax=29.016639",
+      "method": "GET",
+      "transport_error": "URLError"
+    }
+  ],
+  "normalized_response": {
+    "source": "OPENSKY",
+    "mode": "live",
+    "timestamp": null,
+    "aircraft": [],
+    "available": false,
+    "status": "UNAVAILABLE",
+    "stale": false,
+    "auth_mode": "anonymous",
+    "error": {
+      "code": "TIMEOUT",
+      "message": "OpenSky request timed out."
+    },
+    "bbox": {
+      "lamin": 36.540338,
+      "lomin": 28.568361,
+      "lamax": 36.899662,
+      "lomax": 29.016639
+    },
+    "poll_seconds": 30.0,
+    "last_success_at": null,
+    "fetched_at": 1789321560.280136,
+    "dropped_states": 0,
+    "retry_after_seconds": 30
+  },
+  "frontend_verification": "See validation report; DOM fixture tests are separate from real-aircraft observation."
+}

@@ -1,0 +1,13 @@
+build/
+build-*/
+.vscode/
+*.o
+*.out
+# Runtime databases
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+.env
+.env.*

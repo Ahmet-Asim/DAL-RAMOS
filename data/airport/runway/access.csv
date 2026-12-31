@@ -1,0 +1,5 @@
+runway,operation,taxi_node,validated
+01,ARRIVAL,RWY_B,true
+01,DEPARTURE,RWY_F,true
+19,ARRIVAL,RWY_F,true
+19,DEPARTURE,RWY_F,false

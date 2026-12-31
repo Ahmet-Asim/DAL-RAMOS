@@ -1,0 +1,28 @@
+{
+  "image": "ltbs_prkg.png",
+  "dpi": 200,
+  "crop_pdf_points": [
+    70,
+    112,
+    575,
+    610
+  ],
+  "reference": {
+    "latitude": 36.72,
+    "longitude": 28.7925
+  },
+  "page_points_model": {
+    "x": [
+      -8911.82563509,
+      45442.59851001,
+      338.19068726
+    ],
+    "y": [
+      -150275.83790356,
+      356141.94367251,
+      742.48945391
+    ]
+  },
+  "scale_px_per_pdf_point": 2.7777777777777777,
+  "formula": "px = scale * (model(lat,lon) - crop_origin_pdf)"
+}
